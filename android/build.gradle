@@ -1,0 +1,30 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    // Force all subprojects (including Flutter plugin :jni modules) to use the
+    // already-installed NDK version instead of auto-downloading NDK 28.
+    plugins.withId("com.android.application") {
+        android {
+            ndkVersion "25.1.8937393"
+        }
+    }
+    plugins.withId("com.android.library") {
+        android {
+            ndkVersion "25.1.8937393"
+        }
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
